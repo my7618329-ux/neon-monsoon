@@ -129,6 +129,22 @@ function box(w,h,d,color,x,y,z,emissive=0){
 box(200,0.2,200,0x07140f,0,-0.2,-60);
 box(10,0.15,180,0x171b27,0,-0.08,-65);
 
+// Wet road reflection effect
+const wetRoad = new THREE.Mesh(
+  new THREE.PlaneGeometry(9.7, 180),
+  new THREE.MeshStandardMaterial({
+    color: 0x28465c,
+    metalness: 0.9,
+    roughness: 0.12,
+    transparent: true,
+    opacity: 0.28,
+    depthWrite: false
+  })
+);
+wetRoad.rotation.x = -Math.PI / 2;
+wetRoad.position.set(0, 0.003, -65);
+scene.add(wetRoad);
+    
 // Road edges
 for(const x of [-5.2,5.2]){
  box(0.12,0.18,180,0x00eaff,x,0,-65,0x00eaff);
