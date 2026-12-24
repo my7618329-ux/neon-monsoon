@@ -281,6 +281,11 @@ function animate(){
  const dt=Math.min(clock.getDelta(),0.04);
 
  if(playing){
+  
+if(nitroActive){
+  speed = Math.min(speed + 180 * dt, 280);
+}
+  
   distance+=dt*speed/3.6;
   speed=Math.min(220,120+distance*0.08);
 
