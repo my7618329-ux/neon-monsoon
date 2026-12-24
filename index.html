@@ -234,6 +234,8 @@ function makeTraffic(){
  enemy.add(top);
  top.position.set(0,0.95,0.05);
  enemy.position.set([-3,0,3][Math.floor(Math.random()*3)],0.1,-100);
+ enemy.userData.speed = 0.7 + Math.random() * 1.3;
+enemy.userData.lane = enemy.position.x;
  scene.add(enemy);
  traffic.push(enemy);
 }
@@ -353,7 +355,7 @@ if (nitroActive && playing) {
   }
 
   traffic.forEach(t=>{
-   t.position.z+=dt*speed*0.55;
+   t.position.z += dt * speed * 0.55 * (t.userData.speed || 1);
    if(t.position.z>15){
     scene.remove(t);
    }
