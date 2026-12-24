@@ -7,6 +7,66 @@
 <title>NEON MONSOON - Delivery Drift</title>
 <style>
 *{box-sizing:border-box}
+ 
+<style>
+#rainEffect {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+</style>
+
+<canvas id="rainEffect"></canvas>
+
+<script>
+(() => {
+  const canvas = document.getElementById("rainEffect");
+  const ctx = canvas.getContext("2d");
+  let drops = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    drops = Array.from({length: 180}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      speed: 7 + Math.random() * 9,
+      length: 10 + Math.random() * 18
+    }));
+  }
+
+  function rain() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "rgba(150,210,255,0.55)";
+    ctx.lineWidth = 1;
+
+    drops.forEach(d => {
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x - 3, d.y + d.length);
+      ctx.stroke();
+
+      d.y += d.speed;
+      d.x -= 1.5;
+
+      if (d.y > canvas.height) {
+        d.y = -20;
+        d.x = Math.random() * canvas.width;
+      }
+    });
+
+    requestAnimationFrame(rain);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  rain();
+})();
+</script>
+
 body{
  margin:0;overflow:hidden;background:#050817;
  font-family:Arial,sans-serif;color:white;touch-action:none
