@@ -275,7 +275,8 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',()=>steer=0);
 
 const clock=new THREE.Clock();
-
+let nitroActive = false;
+ 
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),0.04);
