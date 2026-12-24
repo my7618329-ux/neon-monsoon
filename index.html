@@ -66,10 +66,13 @@ h1{color:#00eaff;font-size:30px;margin:0 0 8px}
  </div>
 </div>
 
+
 <div id="controls">
- <button class="control" id="left">◀</button>
- <button class="control" id="right">▶</button>
+<button class="control" id="left">◀</button>
+<button class="control" id="right">▶</button>
+<button class="control" id="nitro">N</button>
 </div>
+ 
 
 <div id="message">
  <div id="messageBox">
@@ -268,6 +271,25 @@ function hold(button,dir){
 hold(document.getElementById('left'),-1);
 hold(document.getElementById('right'),1);
 
+const nitroButton = document.getElementById('nitro');
+
+nitroButton.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  nitroActive = true;
+});
+
+nitroButton.addEventListener('pointerup', () => {
+  nitroActive = false;
+});
+
+nitroButton.addEventListener('pointerleave', () => {
+  nitroActive = false;
+});
+
+nitroButton.addEventListener('pointercancel', () => {
+  nitroActive = false;
+});
+ 
 window.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'||e.key==='a')steer=-1;
  if(e.key==='ArrowRight'||e.key==='d')steer=1;
@@ -283,12 +305,12 @@ function animate(){
 
  if(playing){
   
-if(nitroActive){
-  speed = Math.min(speed + 180 * dt, 280);
-}
+
   
   distance+=dt*speed/3.6;
-  speed=Math.min(220,120+distance*0.08);
+  speed = nitroActive
+  ? Math.min(280, 120 + distance * 0.08 + 100)
+  : Math.min(220, 120 + distance * 0.08);
 
   car.position.x+=steer*dt*8;
   car.position.x=THREE.MathUtils.clamp(car.position.x,-4,4);
